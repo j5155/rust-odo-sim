@@ -1,3 +1,7 @@
+pub mod pose2dnowatchtest;
+pub mod pose2dwatchtest;
+pub mod pose3dnowatchtest;
+
 use std::time::Duration;
 use nt_client::{Client, NTAddr, NewClientOptions};
 use nt_client::data::{DataType, NetworkTableData};
@@ -9,6 +13,8 @@ use tracing_subscriber::filter::LevelFilter;
 
 #[tokio::main]
 async fn main() {
+    pose2dnowatchtest::main().await;
+    /*
     tracing_subscriber::fmt()
         .with_max_level(LevelFilter::INFO)
         .init();
@@ -21,6 +27,8 @@ async fn main() {
     });
 
     client.connect_setup(setup).await.unwrap();
+
+     */
 }
 
 fn setup(client: &Client) {
